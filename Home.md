@@ -97,7 +97,7 @@ if (true || false) {
 
 ### 型のメソッド
 
-#### __proto__（メソッドを返してくれるメソッド）
+#### `__proto__`（メソッドを返してくれるメソッド）
 
 ```JavaScript
 var str = 'string';
@@ -115,7 +115,9 @@ console.log(fun.__proto__);
 
 ## window
 
-`window`すべてを包括するオブジェクトである。
+* `window`すべてを包括するオブジェクトである。
+* `window`は省略できる。
+* `window`を経由して値の参照ができる。
 
 ```JavaScript
 console.log(window);
