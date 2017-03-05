@@ -32,8 +32,9 @@ Node.jsはインストールされている前提。
 ### gulp-cliをインストール
 
 ```JavaScript
-$ npm i -g gulp-cli　（Gulpコマンドを叩けるように）
+$ npm i -g gulp-cli　
 ```
+Gulpコマンドを叩けるようにする。
 
 ### プロジェクトを作成
 
