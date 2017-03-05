@@ -7,45 +7,41 @@ Gruntが同期処理で実行されるのに比べ、Gulpは非同期処理で�
 [http://gulpjs.com/](http://gulpjs.com/)
 （サイトがおしゃれ!）
 
-
 ## Gulpを使うために覚えておくこと
 
 * gulpやNodeを使うためにはpackage.jsonが必要となる。
-* gulpで使うモジュールはnpm installして導入する
-* npm installしたものはpackage.jsonで管理する
-*gulpを使う際にはnode_modulesに大量のファイルが入るためgitで管理することが前提になる
-    その際に.gitignoreにはnode_modulesと.DS_Storeが必要となる（別途サービスに応じて記述する）
+* gulpで使うモジュールはnpm installして導入する。
+* npm installしたものはpackage.jsonで管理する。
+* gulpを使う際にはnode_modulesに大量のファイルが入るためgitで管理することが前提になる。
+* .gitignoreにはnode_modulesと.DS_Storeが必要となる。（別途サービスに応じて記述する）
 
+## 導入手順
 
-## 導入
-
-### 導入手順
+Node.jsはインストールされている前提。
 
 * gulp-cliをインストール
 * プロジェクトを作成
   * package.jsonを作成
   * gulpをインストール
   * gulp-sassをインストール
+  * sassディレクトリとcssディレクトリとファイルを作成
   * gulpfile.jsを作成
 * gulpコマンド実行
 
-* Node.jsはインストールされている前提
 
-### Gulpコマンドを叩けるようにgulp-cliをインストール
+### gulp-cliをインストール
 
 ```JavaScript
-$ npm i -g gulp-cli
+$ npm i -g gulp-cli　（Gulpコマンドを叩けるように）
 ```
 
 ### プロジェクトを作成
+
 #### package.jsonを作成
 
 ```JavaScript
-$ npm init
+$ npm init　　--yes
 ```
-
-ターミナルで色々聞かれるけどすべてEnterを連打。
-
 
 #### gulpをインストール
 
@@ -53,20 +49,35 @@ $ npm init
 $ npm i -D gulp
 ```
 
-
-#### sassをインストール
+#### gulp-sassをインストール
 
 ```
-$ npm i - gulp-sass 
+$ npm i -D gulp-sass 
 ```
 
+#### sassディレクトリとcssディレクトリとファイルを作成
+
+```
+$ mkdir sass
+$ mkdir css
+$ touch style.css
+```
 
 #### gulpfile.jsを作成
 
-中身はこんな感じ
 ```JavaScript
 var gulp = require('gulp');
 var sass = require('gulp-sass');
+
+gulp.task('sass', function() {
+  return gulp.src('./sass/**/*.scss')
+    .pipe(sass())
+    .pipe(gulp.dest('./css'));
+  });
+});
+gulp.task('default', function() {
+  gulp.watch('./sass/**/*.scss', ['sass']);
+});
 ```
 
 
@@ -78,9 +89,6 @@ var sass = require('gulp-sass');
     →豆知識　npm i -D パッケージ名でdevDependenciesに自動で記述される。
 
 ***sass導入まで
-１、自分の作業フォルダを作成
-２、そのフォルダでnpm init 後　Enter連打で、package.jsonが生成される。
-３、npm i -D gulp gulp-sass　でgulpとgulp sassをdevDependenciesに追加
 ４、gulpfile.jsを作成
     var gulp = require('gulp');
     var sass = require('gulp-sass');
