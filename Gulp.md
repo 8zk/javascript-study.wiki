@@ -3,6 +3,7 @@
 ## Gulpとは
 Node.jsのStreamAPIを利用したビルドシステム。
 Gruntが同期処理で実行されるのに比べ、Gulpは非同期処理で実行されるため処理速度が早い。
+
 [http://gulpjs.com/](http://gulpjs.com/)
 （サイトがおしゃれ!）
 
@@ -30,13 +31,14 @@ Gruntが同期処理で実行されるのに比べ、Gulpは非同期処理で�
 
 * Node.jsはインストールされている前提
 
-1. Gulpコマンドを叩けるようにgulp-cliをインストール
+### Gulpコマンドを叩けるようにgulp-cliをインストール
 
 ```JavaScript
 $ npm i -g gulp-cli
 ```
 
-2. package.jsonを作成
+### プロジェクトを作成
+#### package.jsonを作成
 
 ```JavaScript
 $ npm init
@@ -45,16 +47,35 @@ $ npm init
 ターミナルで色々聞かれるけどすべてEnterを連打。
 
 
+#### gulpをインストール
+
+```
+$ npm i -D gulp
+```
+
+
+#### sassをインストール
+
+```
+$ npm i - gulp-sass 
+```
+
+
+#### gulpfile.jsを作成
+
+中身はこんな感じ
+```JavaScript
+var gulp = require('gulp');
+var sass = require('gulp-sass');
+```
+
+
 ・package jsonの中身について
  1,dependenciesとdevDependenciesがある
     →dependenciesは本番環境で実行されるもの
     →devDependenciesはgulpなどの開発環境のみで実行されるもの
     →豆知識　npm i -S パッケージ名でdependenciesに自動で記述される。
     →豆知識　npm i -D パッケージ名でdevDependenciesに自動で記述される。
-
-・
-
-
 
 ***sass導入まで
 １、自分の作業フォルダを作成
