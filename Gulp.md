@@ -4,22 +4,33 @@
 Node.jsのStreamAPIを利用したビルドシステム。
 Gruntが同期処理で実行されるのに比べ、Gulpは非同期処理で実行されるため処理速度が早い。
 [http://gulpjs.com/](http://gulpjs.com/)
-（サイトがおしゃれ！）
+（サイトがおしゃれ!）
+
+
+## Gulpを使うために覚えておくこと
+
+* gulpやNodeを使うためにはpackage.jsonが必要となる。
+* gulpで使うモジュールはnpm installして導入する
+* npm installしたものはpackage.jsonで管理する
+*gulpを使う際にはnode_modulesに大量のファイルが入るためgitで管理することが前提になる
+    その際に.gitignoreにはnode_modulesと.DS_Storeが必要となる（別途サービスに応じて記述する）
+
 
 ## 導入
 
 * Node.jsはインストールされている前提
 
-1.Gulpコマンドを叩けるようにgulp-cliをインストール
+1. Gulpコマンドを叩けるようにgulp-cliをインストール
 ```JavaScript
 $ npm i -g gulp-cli
 ```
 
-2. 
+2. package.jsonを作成
+```JavaScript
+$ npm init
+```
+ターミナルでなんか色々聞かれるけどすべてyes
 
-・gulpやNodeを使うためにはpackage.jsonが必要
-　　→gulpで使うモジュールはnpm installして、導入する
-    npm installしたものはpackage.jsonで管理するため
 
 ・package jsonの中身について
  1,dependenciesとdevDependenciesがある
@@ -28,8 +39,7 @@ $ npm i -g gulp-cli
     →豆知識　npm i -S パッケージ名でdependenciesに自動で記述される。
     →豆知識　npm i -D パッケージ名でdevDependenciesに自動で記述される。
 
-・gulpを使う際にはnode_modulesに大量のファイルが入るためgitで管理することが前提になる
-    その際に.gitignoreにはnode_modulesと.DS_Storeが必要となる（別途サービスに応じて記述する）
+・
 
 
 
