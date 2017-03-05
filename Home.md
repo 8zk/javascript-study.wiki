@@ -1,8 +1,10 @@
 # JavaScript Study
 
-## true falseの判定
+## if文
 
-### falseのパターン
+### true falseの判定
+
+#### falseのパターン
 
 ```JavaScript
 var a = false;
@@ -12,7 +14,7 @@ var d = 0;
 var e = null;
 ```
 
-### trueのパターン
+#### trueのパターン
 
 ```JavaScript
 var f = true;
@@ -61,37 +63,61 @@ if (k) {
 }
 ```
 
-
+### 複雑な判定式
 ```
-// String  　 →　'',"",文字列
-// Number  　 →　数字
-// Boolean    →　true, false
-// Object   　→　{}
-// Array   　 →　[]配列
-// Function   →　function 関数
-// null  　　  →　null 空っぽ (メソッドなし)
-// undefined  →　未定義(メソッドなし)
-// 
-// __proto__　をコンソール打つと使えるメソッドを返してくれるメソッド
+// and
+if (true && false) {
+  // この処理は流れない
+} else {
+  // この処理は流れる
+}
 
+// or
+if (true || false) {
+  // この処理は流れる
+} else {
+  // この処理は流れない
+}
+```
+
+## 型
+
+### 型の種類
+ 
+|型|説明|書き方|
+|---|---|---|
+|String|文字列|'', ""|
+|Number|数字|1, 10|
+|Boolean|真偽値|true, false|
+|Object|オブジェクト|{}|
+|Array|配列|[]|
+|Function|関数|function() {}|
+|null|空っぽ(メソッドなし)|null|
+|undefined|未定義(メソッドなし)|undefined|
+
+### 型のメソッド
+
+#### __proto__（メソッドを返してくれるメソッド）
+
+```JavaScript
 var str = 'string';
 var num = 10;
 var arr = [];
 var obj = {};
 var fun = function() {};
 
-// console.log(num.__proto__);
-// console.log(arr.__proto__);
-// console.log(str.__proto__);
-// console.log(obj.__proto__);
-// console.log(fun.__proto__);
-// 
-// if (true && arr.length) 条件 and
-// if (true || false) 条件 or
+console.log(str.__proto__);
+console.log(num.__proto__);
+console.log(arr.__proto__);
+console.log(obj.__proto__);
+console.log(fun.__proto__);
+```
 
-// windowとは・・・すべてを包括する
-// 
+## window
+
+`window`すべてを包括するオブジェクトである。
+
+```JavaScript
 console.log(window);
-// ↓
 window.console.log(window);
 ```
