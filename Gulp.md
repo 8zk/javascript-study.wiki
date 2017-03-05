@@ -80,6 +80,17 @@ gulp.task('default', function() {
 });
 ```
 
+`var 変数名 = require('パッケージ名');`で、パッケージを呼び出すことができる。
+
+`gulp.task`の第一引数に指定した文字列がgulpコマンドで実行する際の名前になる。
+今回の場合は`gulp.task('sass'`の`'sass'`がコマンドの名前になるので、`gulp sass`で実行される。
+
+名前が長くなりすぎると実行する際に手間になるので、短い名前が好まれる。
+
+`gulp.task('default'`の`'default'`は`gulp`とコマンドを打つだけで実行される。
+
+
+
 
 ・package jsonの中身について
  1,dependenciesとdevDependenciesがある
