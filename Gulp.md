@@ -18,18 +18,31 @@ Gruntが同期処理で実行されるのに比べ、Gulpは非同期処理で�
 
 ## 導入
 
+### 導入手順
+
+* gulp-cliをインストール
+* プロジェクトを作成
+  * package.jsonを作成
+  * gulpをインストール
+  * gulp-sassをインストール
+  * gulpfile.jsを作成
+* gulpコマンド実行
+
 * Node.jsはインストールされている前提
 
 1. Gulpコマンドを叩けるようにgulp-cliをインストール
+
 ```JavaScript
 $ npm i -g gulp-cli
 ```
 
 2. package.jsonを作成
+
 ```JavaScript
 $ npm init
 ```
-ターミナルでなんか色々聞かれるけどすべてyes
+
+ターミナルで色々聞かれるけどすべてEnterを連打。
 
 
 ・package jsonの中身について
